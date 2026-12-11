@@ -860,3 +860,5 @@ a.way:hover { background: #f3e6ea; }
 /* 16px between tab title, description and the item line. */
 #my-edition .showcase .tab-panel .title-md { margin-bottom: 16px; }
 #my-edition .tab-panel .tab-metric-plain { margin-top: 16px; }
+#pricing-title, #show-title { font-weight: 400; }
+#my-edition .title-md { font-weight: 400; }
