@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beursfeed — Tell us what you own. Wake up to your edition.</title>
+  <meta name="description" content="Describe your portfolio in one sentence. Every morning at 06:30 Beursfeed reads 200+ market stories and builds one finite edition, just for you.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23790127'/%3E%3Cpath d='M8 21l5-5 4 3.5L24 11' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.3l2.8 2.8L16 9.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3.5 11.6 8.4 16.5 10l-4.9 1.6L10 16.5 8.4 11.6 3.5 10l4.9-1.6L10 3.5ZM17.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5V16.5h0a2 2 0 0 1-2-2v-8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 12h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4 3.5 8.5 12 13l8.5-4.5L12 4ZM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.7-4 3.7 1 5.4L12 16.2 7.2 18.8l1-5.4-4-3.7 5.4-.7L12 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><path d="M6 4v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3M18 4v5a4 4 0 0 1-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3M4.5 14.5h3v5h-1.7a1.3 1.3 0 0 1-1.3-1.3v-3.7ZM19.5 14.5h-3v5h1.7a1.3 1.3 0 0 0 1.3-1.3v-3.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 12l5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19 12a7 7 0 0 1-12.2 4.7M5 12a7 7 0 0 1 12.2-4.7M17.5 3.5v4h-4M6.5 20.5v-4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5S9.6 6 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5c-1.5-3.5-5.5-3.5-5.5-1.25S10 7.5 12 7.5Zm0 0c1.5-3.5 5.5-3.5 5.5-1.25S14 7.5 12 7.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M4.5 5.5h11v13a1.5 1.5 0 0 0 1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5v-13ZM15.5 9h3v9.5a1.5 1.5 0 0 1-3 0M7.5 9h5M7.5 12h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="4" width="7" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="16" width="7" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20V3.5Z M14 3.5V8h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Announcement -->
+  <div class="promo" data-promo>
+    <p><svg width="16" height="16" aria-hidden="true"><use href="#i-spark"/></svg>Your first month is free. No credit card required. <a href="#pricing">See plans</a></p>
+    <button type="button" class="promo-close" aria-label="Dismiss announcement" data-promo-close><svg width="16" height="16"><use href="#i-x"/></svg></button>
+  </div>
+
+  <!-- Header -->
+  <header class="header header-dark" data-header>
+    <div class="wrap header-inner">
+      <a href="#top" class="logo" aria-label="My Marketfeed, back to top">
+        <img src="assets/logo-mymarketfeed.png" alt="My Marketfeed" class="logo-img" width="1668" height="290">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#top" data-nav="top">Home</a>
+        <a href="#headlines" data-nav="headlines">Headlines</a>
+        <a href="#my-edition" data-nav="my-edition">My Edition</a>
+        <a href="#learning" data-nav="learning">Learning Environment</a>
+        <a href="#referrals" data-nav="referrals">Referrals</a>
+        <a href="/opgeslagen">Saved</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header-end">
+        <a href="/" class="lang" aria-label="Language: English"><svg width="18" height="18"><use href="#i-globe"/></svg>EN</a>
+        <a href="/inloggen" class="icon-link" aria-label="Member Login" title="Member Login"><svg width="20" height="20" aria-hidden="true"><use href="#i-user"/></svg></a>
+        <a href="#pricing" class="btn btn-primary">Become a member</a>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        <span class="sr" data-menu-label>Open menu</span>
+      </button>
+    </div>
+  </header>
+  <div class="menu" id="menu" hidden data-menu>
+    <nav class="wrap" aria-label="Mobile">
+      <a href="#top">Home</a><a href="#headlines">Headlines</a><a href="#my-edition">My Edition</a><a href="#learning">Learning Environment</a><a href="#referrals">Referrals</a><a href="/opgeslagen">Saved</a><a href="#contact">Contact</a>
+      <div class="menu-actions">
+        <a href="#pricing" class="btn btn-primary btn-lg">Become a member</a>
+        <a href="/inloggen" class="btn btn-outline-ink btn-lg">Member Login</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- ═══════════════ Hero ═══════════════ -->
+    <section class="hero hero-dark" id="top" aria-labelledby="hero-title">
+      <div class="hero-light" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+      <!-- Faint rising price line behind the headline (decorative) -->
+      <div class="hero-chart" aria-hidden="true">
+      <svg class="hero-chart-svg" viewBox="0 0 1440 380" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="hero-chart-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="currentColor" stop-opacity="0.28"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="hero-chart-grid"><line x1="0" y1="95" x2="1440" y2="95"/><line x1="0" y1="190" x2="1440" y2="190"/><line x1="0" y1="285" x2="1440" y2="285"/></g>
+        <g class="hero-candles"><g class="down"><line x1="22.8" y1="308.9" x2="22.8" y2="351.9"/><rect x="14.8" y="324.4" width="16" height="14.3" rx="2"/></g><g class="up"><line x1="68.5" y1="318.8" x2="68.5" y2="349.9"/><rect x="60.5" y="327.8" width="16" height="12.8" rx="2"/></g><g class="up"><line x1="114.2" y1="310.3" x2="114.2" y2="341.4"/><rect x="106.2" y="320.0" width="16" height="10.3" rx="2"/></g><g class="up"><line x1="160.0" y1="287.3" x2="160.0" y2="333.5"/><rect x="152.0" y="309.0" width="16" height="15.8" rx="2"/></g><g class="up"><line x1="205.7" y1="287.2" x2="205.7" y2="325.9"/><rect x="197.7" y="297.2" width="16" height="19.0" rx="2"/></g><g class="up"><line x1="251.4" y1="265.7" x2="251.4" y2="313.5"/><rect x="243.4" y="276.2" width="16" height="21.2" rx="2"/></g><g class="down"><line x1="297.1" y1="258.3" x2="297.1" y2="291.7"/><rect x="289.1" y="267.2" width="16" height="13.7" rx="2"/></g><g class="up"><line x1="342.8" y1="256.5" x2="342.8" y2="296.8"/><rect x="334.8" y="268.9" width="16" height="11.6" rx="2"/></g><g class="down"><line x1="388.5" y1="251.7" x2="388.5" y2="298.1"/><rect x="380.5" y="263.1" width="16" height="19.0" rx="2"/></g><g class="up"><line x1="434.2" y1="248.6" x2="434.2" y2="291.2"/><rect x="426.2" y="266.8" width="16" height="12.4" rx="2"/></g><g class="up"><line x1="480.0" y1="220.1" x2="480.0" y2="286.7"/><rect x="472.0" y="233.9" width="16" height="34.1" rx="2"/></g><g class="up"><line x1="525.7" y1="197.0" x2="525.7" y2="251.7"/><rect x="517.7" y="205.6" width="16" height="28.8" rx="2"/></g><g class="up"><line x1="571.4" y1="154.0" x2="571.4" y2="221.3"/><rect x="563.4" y="174.3" width="16" height="34.6" rx="2"/></g><g class="up"><line x1="617.1" y1="145.3" x2="617.1" y2="190.1"/><rect x="609.1" y="161.4" width="16" height="14.3" rx="2"/></g><g class="down"><line x1="662.8" y1="148.7" x2="662.8" y2="192.2"/><rect x="654.8" y="157.5" width="16" height="16.8" rx="2"/></g><g class="up"><line x1="708.5" y1="138.5" x2="708.5" y2="185.9"/><rect x="700.5" y="151.9" width="16" height="16.6" rx="2"/></g><g class="up"><line x1="754.2" y1="133.8" x2="754.2" y2="173.1"/><rect x="746.2" y="142.6" width="16" height="11.7" rx="2"/></g><g class="up"><line x1="800.0" y1="127.2" x2="800.0" y2="168.2"/><rect x="792.0" y="136.4" width="16" height="17.6" rx="2"/></g><g class="down"><line x1="845.7" y1="127.6" x2="845.7" y2="186.4"/><rect x="837.7" y="147.1" width="16" height="19.2" rx="2"/></g><g class="up"><line x1="891.4" y1="126.6" x2="891.4" y2="175.6"/><rect x="883.4" y="148.0" width="16" height="17.5" rx="2"/></g><g class="up"><line x1="937.1" y1="113.3" x2="937.1" y2="163.2"/><rect x="929.1" y="124.6" width="16" height="23.8" rx="2"/></g><g class="up"><line x1="982.8" y1="102.1" x2="982.8" y2="142.7"/><rect x="974.8" y="110.2" width="16" height="18.7" rx="2"/></g><g class="down"><line x1="1028.5" y1="85.6" x2="1028.5" y2="137.3"/><rect x="1020.5" y="100.8" width="16" height="19.9" rx="2"/></g><g class="up"><line x1="1074.2" y1="79.0" x2="1074.2" y2="138.5"/><rect x="1066.2" y="99.3" width="16" height="20.1" rx="2"/></g><g class="up"><line x1="1120.0" y1="87.1" x2="1120.0" y2="127.4"/><rect x="1112.0" y="96.6" width="16" height="13.9" rx="2"/></g><g class="up"><line x1="1165.7" y1="70.9" x2="1165.7" y2="104.6"/><rect x="1157.7" y="83.6" width="16" height="12.2" rx="2"/></g><g class="down"><line x1="1211.4" y1="75.7" x2="1211.4" y2="117.1"/><rect x="1203.4" y="84.1" width="16" height="12.8" rx="2"/></g><g class="up"><line x1="1257.1" y1="56.9" x2="1257.1" y2="111.4"/><rect x="1249.1" y="68.4" width="16" height="30.2" rx="2"/></g><g class="down"><line x1="1302.8" y1="46.9" x2="1302.8" y2="97.3"/><rect x="1294.8" y="61.4" width="16" height="21.1" rx="2"/></g><g class="up"><line x1="1348.5" y1="31.4" x2="1348.5" y2="83.3"/><rect x="1340.5" y="44.2" width="16" height="27.4" rx="2"/></g></g>
+        <path class="hero-chart-area" d="M0.0 333.0 L22.9 331.0 L45.7 340.0 L68.6 335.0 L91.4 331.2 L114.3 329.8 L137.1 316.1 L160.0 312.2 L182.9 311.9 L205.7 316.5 L228.6 299.7 L251.4 289.3 L274.3 272.4 L297.1 277.2 L320.0 278.4 L342.9 259.8 L365.7 269.8 L388.6 279.1 L411.4 278.9 L434.3 277.6 L457.1 262.3 L480.0 242.6 L502.9 238.5 L525.7 220.1 L548.6 205.7 L571.4 192.8 L594.3 173.4 L617.1 167.2 L640.0 160.3 L662.9 165.6 L685.7 161.0 L708.6 160.2 L731.4 155.0 L754.3 154.8 L777.1 148.4 L800.0 136.5 L822.9 146.5 L845.7 156.5 L868.6 161.7 L891.4 163.0 L914.3 152.3 L937.1 139.1 L960.0 127.8 L982.9 109.8 L1005.7 113.0 L1028.6 105.1 L1051.4 110.8 L1074.3 102.6 L1097.1 111.8 L1120.0 117.6 L1142.9 97.8 L1165.7 84.5 L1188.6 92.4 L1211.4 87.0 L1234.3 97.2 L1257.1 89.8 L1280.0 72.6 L1302.9 72.3 L1325.7 76.6 L1348.6 65.6 L1371.4 49.0 L1394.3 40.0 L1394.3 380 L0 380 Z" fill="url(#hero-chart-fill)"/>
+        <path class="hero-chart-line" d="M0.0 333.0 L22.9 331.0 L45.7 340.0 L68.6 335.0 L91.4 331.2 L114.3 329.8 L137.1 316.1 L160.0 312.2 L182.9 311.9 L205.7 316.5 L228.6 299.7 L251.4 289.3 L274.3 272.4 L297.1 277.2 L320.0 278.4 L342.9 259.8 L365.7 269.8 L388.6 279.1 L411.4 278.9 L434.3 277.6 L457.1 262.3 L480.0 242.6 L502.9 238.5 L525.7 220.1 L548.6 205.7 L571.4 192.8 L594.3 173.4 L617.1 167.2 L640.0 160.3 L662.9 165.6 L685.7 161.0 L708.6 160.2 L731.4 155.0 L754.3 154.8 L777.1 148.4 L800.0 136.5 L822.9 146.5 L845.7 156.5 L868.6 161.7 L891.4 163.0 L914.3 152.3 L937.1 139.1 L960.0 127.8 L982.9 109.8 L1005.7 113.0 L1028.6 105.1 L1051.4 110.8 L1074.3 102.6 L1097.1 111.8 L1120.0 117.6 L1142.9 97.8 L1165.7 84.5 L1188.6 92.4 L1211.4 87.0 L1234.3 97.2 L1257.1 89.8 L1280.0 72.6 L1302.9 72.3 L1325.7 76.6 L1348.6 65.6 L1371.4 49.0 L1394.3 40.0"/>
+      </svg>
+        <span class="live-dot"></span>
+      </div>
+
+      <div class="wire-bar">
+      <a href="#headlines" class="wire wrap" aria-label="Latest headlines, example stories">
+        <span class="wire-tag">Latest</span>
+        <ul role="list" class="wire-list" data-wire>
+          <li class="is-on"><time>07:42</time><span>ASML raises 2027 outlook after strong orders from Taiwan</span></li>
+          <li><time>07:18</time><span>ING launches a new €2 billion share buyback</span></li>
+          <li><time>06:58</time><span>ECB holds rates and leaves the door open for a March cut</span></li>
+          <li><time>06:41</time><span>Oil falls to a three-month low after a split OPEC meeting</span></li>
+          <li><time>06:20</time><span>Chip stocks lead the Damrak higher in early trading</span></li>
+        </ul>
+        <span class="wire-more">All headlines<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      </div>
+
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Personalised market news</p>
+        <h1 id="hero-title" class="hero-title">The morning paper for<br>Your portfolio.</h1>
+        <p class="hero-sub">Pick your stocks and topics once. Every morning at <strong>06:30</strong>, <span class="nw">a short edition</span> is waiting for you, sorted by what matters most.</p>
+
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-primary btn-lg">Become a member<svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+          <a href="#my-edition" class="btn btn-outline-ink btn-lg">See how it works</a>
+        </div>
+
+        <ul role="list" class="assure">
+          <li><svg width="18" height="18"><use href="#i-shield"/></svg>First month free</li>
+          <li><svg width="18" height="18"><use href="#i-check-circle"/></svg>No credit card required</li>
+          <li><svg width="18" height="18"><use href="#i-cycle"/></svg>Cancel with one click</li>
+        </ul>
+      </div>
+
+      <div class="wrap">
+        <div class="ticker" role="region" aria-label="Market snapshot, example data">
+          <p class="ticker-label"><span class="ticker-dot" aria-hidden="true"></span>Markets <small>Example data</small></p>
+          <div class="ticker-viewport">
+            <ul role="list" class="ticker-list" data-ticker>
+              <li><b>AEX</b><span>912.40</span><span class="up">+0.62%</span></li>
+              <li><b>ASML</b><span>€684.20</span><span class="up">+1.84%</span></li>
+              <li><b>Shell</b><span>€31.18</span><span class="down">−0.41%</span></li>
+              <li><b>ING</b><span>€15.92</span><span class="up">+0.88%</span></li>
+              <li><b>Adyen</b><span>€1,412.50</span><span class="up">+2.10%</span></li>
+              <li><b>Philips</b><span>€24.06</span><span class="down">−1.12%</span></li>
+              <li><b>Unilever</b><span>€54.30</span><span class="up">+0.27%</span></li>
+              <li><b>DAX</b><span>18,742</span><span class="up">+0.35%</span></li>
+              <li><b>S&amp;P 500</b><span>5,431</span><span class="down">−0.18%</span></li>
+              <li><b>EUR/USD</b><span>1.0842</span><span class="down">−0.08%</span></li>
+              <li><b>Brent</b><span>$78.40</span><span class="down">−0.95%</span></li>
+              <li><b>Bitcoin</b><span>$61,240</span><span class="up">+1.35%</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ Feature showcase (tabs) ═══════════════ -->
+    <section class="sec sec-white" id="my-edition" aria-labelledby="show-title">
+      <div class="wrap">
+        <h2 id="show-title" class="title title-center">Your markets, in one edition</h2>
+        <p class="sub-center">Read it over coffee, listen on the commute, and never miss the companies that matter most to you.</p>
+
+        <div class="showcase" data-showcase>
+          <div class="seg-tabs" role="tablist" aria-label="Transparent methodology">
+            <button role="tab" aria-selected="true" data-tab="priority">Configure</button>
+            <button role="tab" aria-selected="false" tabindex="-1" data-tab="read">Synthesis</button>
+            <button role="tab" aria-selected="false" tabindex="-1" data-tab="listen">Read or listen</button>
+          </div>
+
+          <div class="showcase-grid">
+            <div class="photo-stack">
+              <div class="stack-card stack-card-back" aria-hidden="true"></div>
+              <div class="stack-card stack-card-mid" aria-hidden="true"></div>
+              <div class="showcase-stage showcase-photo">
+                <img data-stage-for="priority" class="pic-face" style="object-position: 50% 66%" src="https://images.pexels.com/photos/37448974/pexels-photo-37448974.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1120" srcset="https://images.pexels.com/photos/37448974/pexels-photo-37448974.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560 560w, https://images.pexels.com/photos/37448974/pexels-photo-37448974.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840 840w, https://images.pexels.com/photos/37448974/pexels-photo-37448974.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1120 1120w, https://images.pexels.com/photos/37448974/pexels-photo-37448974.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1680 1680w" sizes="(max-width: 1100px) 92vw, 620px" alt="A woman on a train platform, absorbed in her phone" width="1120" height="1493" loading="lazy">
+                <img data-stage-for="read" src="https://images.pexels.com/photos/902194/pexels-photo-902194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1120&amp;h=630&amp;fit=crop" srcset="https://images.pexels.com/photos/902194/pexels-photo-902194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560&amp;h=315&amp;fit=crop 560w, https://images.pexels.com/photos/902194/pexels-photo-902194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840&amp;h=473&amp;fit=crop 840w, https://images.pexels.com/photos/902194/pexels-photo-902194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1120&amp;h=630&amp;fit=crop 1120w, https://images.pexels.com/photos/902194/pexels-photo-902194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1680&amp;h=945&amp;fit=crop 1680w" sizes="(max-width: 1100px) 92vw, 620px" alt="A man in a flat cap and glasses reading a newspaper" width="1120" height="630" loading="lazy" hidden>
+                <img data-stage-for="listen" class="pic-face" src="https://images.pexels.com/photos/10516953/pexels-photo-10516953.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1120" srcset="https://images.pexels.com/photos/10516953/pexels-photo-10516953.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560 560w, https://images.pexels.com/photos/10516953/pexels-photo-10516953.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840 840w, https://images.pexels.com/photos/10516953/pexels-photo-10516953.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1120 1120w, https://images.pexels.com/photos/10516953/pexels-photo-10516953.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1680 1680w" sizes="(max-width: 1100px) 92vw, 620px" alt="A man in a cap listening with an earbud, eyes down" width="1120" height="1493" loading="lazy" hidden>
+              </div>
+            </div>
+
+            <div class="showcase-copy">
+              <div class="tab-panel" data-panel="priority">
+                <svg class="tab-ico" width="32" height="32" aria-hidden="true"><use href="#i-grid"/></svg>
+                <h3 class="title-md">Configure your holdings</h3>
+                <p class="lead">Input your portfolio tickers, watchlist, and industry topics. Designate up to five companies as Priority Follow for instant alert priority.</p>
+                <p class="tab-metric-plain"><span><b>ASML.AS</b></span><span>SHEL.AS</span><span>NVDA</span><span>Semiconductors</span><span>Energy &amp; Gas</span></p>
+              </div>
+              <div class="tab-panel" data-panel="read" hidden>
+                <svg class="tab-ico" width="32" height="32" aria-hidden="true"><use href="#i-spark"/></svg>
+                <h3 class="title-md">AI &amp; Editorial Synthesis</h3>
+                <p class="lead">Every news item receives an individualized relevance score. Duplicate press wires merge into one digest, and corporate noise is removed.</p>
+                <p class="tab-metric-plain"><span>Relevance Match <b class="up">98.4%</b></span><span>6 Wires Merged</span><span>0 Clickbait</span></p>
+              </div>
+              <div class="tab-panel" data-panel="listen" hidden>
+                <svg class="tab-ico" width="32" height="32" aria-hidden="true"><use href="#i-headphones"/></svg>
+                <h3 class="title-md">Read or listen hands-free</h3>
+                <p class="lead">Ready at 06:30 every market morning. Read over breakfast or listen as a daily podcast in the car. Finite: when it ends, you're done.</p>
+                <p class="tab-metric-plain"><span><b>Coffee Edition</b></span><span>Car Audio</span></p>
+              </div>
+              <a href="/aanmelden" class="link-row">Create my personal edition<svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <div class="proof">
+                <div class="proof-faces" aria-hidden="true"><img src="https://images.unsplash.com/photo-1760543998147-117ae5649c5c?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format" srcset="https://images.unsplash.com/photo-1760543998147-117ae5649c5c?w=44&amp;h=44&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 1x, https://images.unsplash.com/photo-1760543998147-117ae5649c5c?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 2x, https://images.unsplash.com/photo-1760543998147-117ae5649c5c?w=132&amp;h=132&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 3x" alt="" width="44" height="44" loading="lazy"><img src="https://images.unsplash.com/photo-1656399910161-8efafd973a29?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format" srcset="https://images.unsplash.com/photo-1656399910161-8efafd973a29?w=44&amp;h=44&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 1x, https://images.unsplash.com/photo-1656399910161-8efafd973a29?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 2x, https://images.unsplash.com/photo-1656399910161-8efafd973a29?w=132&amp;h=132&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 3x" alt="" width="44" height="44" loading="lazy"><img src="https://images.unsplash.com/photo-1627161683077-e34782c24d81?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format" srcset="https://images.unsplash.com/photo-1627161683077-e34782c24d81?w=44&amp;h=44&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 1x, https://images.unsplash.com/photo-1627161683077-e34782c24d81?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 2x, https://images.unsplash.com/photo-1627161683077-e34782c24d81?w=132&amp;h=132&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 3x" alt="" width="44" height="44" loading="lazy"><img src="https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format" srcset="https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?w=44&amp;h=44&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 1x, https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?w=88&amp;h=88&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 2x, https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?w=132&amp;h=132&amp;fit=facearea&amp;facepad=2.4&amp;q=80&amp;auto=format 3x" alt="" width="44" height="44" loading="lazy"><span class="proof-plus">+</span></div>
+                <p>Finite Edition<br>Complete in 6 minutes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ordinary routine vs with Beursfeed (from v3) -->
+        <h3 class="ways-title" id="how">Ordinary routine vs. with Beursfeed</h3>
+        <div class="ways">
+          <div class="way">
+            <span class="way-top"><svg width="24" height="24" aria-hidden="true"><use href="#i-layers"/></svg><span class="way-k">Ordinary routine</span></span>
+            <span class="way-t">Three apps, endless scrolling</span>
+            <span class="way-d">Wondering if you missed critical market news.</span>
+          </div>
+          <a href="/aanmelden" class="way">
+            <span class="way-top"><svg width="24" height="24" aria-hidden="true"><use href="#i-newspaper"/></svg><svg width="20" height="20" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+            <span class="way-t">With Beursfeed</span>
+            <span class="way-d">One bespoke edition. When you reach the finish line, you are 100% caught up.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ Pricing ═══════════════ -->
+    <section class="sec sec-soft pricing-dark" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 id="pricing-title" class="title title-center">Your first month is on us.</h2>
+        <ul role="list" class="perks">
+          <li><svg width="18" height="18"><use href="#i-shield"/></svg>First month free</li>
+          <li><svg width="18" height="18"><use href="#i-clock"/></svg>Ready at 06:30 every market day</li>
+          <li><svg width="18" height="18"><use href="#i-cycle"/></svg>Cancel anytime</li>
+        </ul>
+        <div class="banner-strip"><p><b>We never sell your data or serve ads.</b> Our only business model is market clarity.</p></div>
+
+        <div class="plans">
+          <article class="plan">
+            <h3 class="plan-name">Free</h3>
+            <p class="plan-desc">A personal daily edition for every account. No time limit.</p>
+            <p class="plan-price">€0<span>/mo</span></p>
+            <a href="/aanmelden" class="btn btn-outline-ink btn-lg btn-block">Start for free</a>
+            <p class="plan-note">Free forever. No payment details needed.</p>
+            <hr>
+            <ul role="list" class="plan-list">
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t">Personal daily edition</span></li>
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t">Watchlist monitoring</span></li>
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t">Save posts</span></li>
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t">Why you see every story</span></li>
+              <li class="off"><svg width="18" height="18"><use href="#i-x"/></svg><span class="pl-t">Spoken audio edition</span></li>
+            </ul>
+          </article>
+
+          <article class="plan plan-pro">
+            <span class="plan-flag">First month free</span>
+            <h3 class="plan-name"><svg width="18" height="18"><use href="#i-spark"/></svg>Pro</h3>
+            <p class="plan-desc">For investors who want the complete edition, in text and audio.</p>
+            <p class="plan-price">€20<span>/mo</span></p>
+            <a href="/aanmelden?plan=pro" class="btn btn-primary btn-lg btn-block">Start your free month</a>
+            <p class="plan-note">€0 today. Then €20 per month. Cancel with one click.</p>
+            <hr>
+            <ul role="list" class="plan-list">
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t"><b class="hl">Everything</b> in Free</span></li>
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t">Spoken audio edition &amp; podcast</span></li>
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t">Up to 12 morning updates per day</span></li>
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t"><b class="hl">Priority Follow</b> for five companies</span></li>
+              <li><svg width="18" height="18"><use href="#i-check"/></svg><span class="pl-t">Market Intelligence 2026 report</span></li>
+            </ul>
+            <div class="why-box">
+              <p class="why-label">Why Pro?</p>
+              <p>Listen on your commute and arrive fully briefed, without opening a single app.</p>
+            </div>
+          </article>
+        </div>
+        <p class="fine-center">Prices include VAT. Sample prices for this design phase; confirm before launch.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ CTA ═══════════════ -->
+    <section class="sec sec-cta cta-dark" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta cta-market cta-beams">
+          <div class="beams" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="cta-heat" aria-hidden="true">
+            <div class="heat heat-l"><span class="hm g3" style="grid-column: span 2; grid-row: span 2"><b>ASML</b><i>+1.84%</i></span><span class="hm r1" style="grid-column: span 2; grid-row: span 1"><b>SHELL</b><i>−0.41%</i></span><span class="hm g2" style="grid-column: span 1; grid-row: span 1"><b>ING</b><i>+0.88%</i></span><span class="hm g3" style="grid-column: span 1; grid-row: span 1"><b>ADYEN</b><i>+2.10%</i></span><span class="hm r2" style="grid-column: span 1; grid-row: span 1"><b>PHIA</b><i>−1.12%</i></span><span class="hm g1" style="grid-column: span 2; grid-row: span 1"><b>UNA</b><i>+0.27%</i></span><span class="hm g3" style="grid-column: span 1; grid-row: span 2"><b>BESI</b><i>+3.05%</i></span><span class="hm r2" style="grid-column: span 1; grid-row: span 1"><b>HEIA</b><i>−0.64%</i></span><span class="hm g1" style="grid-column: span 1; grid-row: span 1"><b>AKZA</b><i>+0.45%</i></span><span class="hm r1" style="grid-column: span 1; grid-row: span 1"><b>KPN</b><i>−0.22%</i></span><span class="hm g2" style="grid-column: span 2; grid-row: span 1"><b>WKL</b><i>+1.21%</i></span><span class="hm r2" style="grid-column: span 1; grid-row: span 1"><b>RAND</b><i>−1.48%</i></span><span class="hm g1" style="grid-column: span 1; grid-row: span 1"><b>NN</b><i>+0.39%</i></span><span class="hm g2" style="grid-column: span 1; grid-row: span 1"><b>ABN</b><i>+0.71%</i></span><span class="hm r3" style="grid-column: span 1; grid-row: span 1"><b>MT</b><i>−2.03%</i></span><span class="hm g2" style="grid-column: span 1; grid-row: span 1"><b>PRX</b><i>+1.02%</i></span></div>
+            <div class="heat heat-r"><span class="hm g3" style="grid-column: span 2; grid-row: span 2"><b>ASML</b><i>+1.84%</i></span><span class="hm r1" style="grid-column: span 2; grid-row: span 1"><b>SHELL</b><i>−0.41%</i></span><span class="hm g2" style="grid-column: span 1; grid-row: span 1"><b>ING</b><i>+0.88%</i></span><span class="hm g3" style="grid-column: span 1; grid-row: span 1"><b>ADYEN</b><i>+2.10%</i></span><span class="hm r2" style="grid-column: span 1; grid-row: span 1"><b>PHIA</b><i>−1.12%</i></span><span class="hm g1" style="grid-column: span 2; grid-row: span 1"><b>UNA</b><i>+0.27%</i></span><span class="hm g3" style="grid-column: span 1; grid-row: span 2"><b>BESI</b><i>+3.05%</i></span><span class="hm r2" style="grid-column: span 1; grid-row: span 1"><b>HEIA</b><i>−0.64%</i></span><span class="hm g1" style="grid-column: span 1; grid-row: span 1"><b>AKZA</b><i>+0.45%</i></span><span class="hm r1" style="grid-column: span 1; grid-row: span 1"><b>KPN</b><i>−0.22%</i></span><span class="hm g2" style="grid-column: span 2; grid-row: span 1"><b>WKL</b><i>+1.21%</i></span><span class="hm r2" style="grid-column: span 1; grid-row: span 1"><b>RAND</b><i>−1.48%</i></span><span class="hm g1" style="grid-column: span 1; grid-row: span 1"><b>NN</b><i>+0.39%</i></span><span class="hm g2" style="grid-column: span 1; grid-row: span 1"><b>ABN</b><i>+0.71%</i></span><span class="hm r3" style="grid-column: span 1; grid-row: span 1"><b>MT</b><i>−2.03%</i></span><span class="hm g2" style="grid-column: span 1; grid-row: span 1"><b>PRX</b><i>+1.02%</i></span></div>
+          </div>
+          <h2 id="cta-title" class="title">Ready for a calmer morning?</h2>
+          <p>Two minutes to set up. Tomorrow at 06:30, your edition will be waiting.</p>
+          <a href="/aanmelden" class="btn btn-white btn-lg">Start now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-dark">
+    <div class="wrap">
+      <div class="footer-cols">
+        <nav aria-label="Platform"><h2>Platform</h2><a href="#top">Home</a><a href="#headlines">Headlines</a><a href="#my-edition">My Edition</a><a href="#pricing">Pricing &amp; plans</a></nav>
+        <nav aria-label="Learn"><h2>Learn</h2><a href="#learning">Learning Environment</a><a href="#learning">Market Intelligence 2026</a><a href="#my-edition">Daily spoken podcast</a><a href="#examples">Example editions</a></nav>
+        <nav aria-label="Account"><h2>Account</h2><a href="/inloggen">Member Login</a><a href="#pricing">Become a member</a><a href="/opgeslagen">Saved</a><a href="#referrals">Referrals (20%)</a></nav>
+        <nav aria-label="Support"><h2>Support</h2><a href="#contact">Contact</a><a href="#contact">FAQ</a><a href="/privacy">Privacy policy</a><a href="/voorwaarden">Terms</a></nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="#top" class="logo logo-footer" aria-label="My Marketfeed, back to top"><img src="assets/logo-mymarketfeed.png" alt="My Marketfeed" class="logo-img" width="1668" height="290"></a>
+        <p>© <span data-year>2026</span> Beursfeed · Amsterdam · Information, not investment advice.</p>
+        <p class="footer-links"><a href="/privacy">Privacy</a><a href="/voorwaarden">Terms</a><a href="/nl/">Nederlands</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
