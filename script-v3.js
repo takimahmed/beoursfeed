@@ -30,9 +30,45 @@
     const cards = $$(item, list);
     const open = (card) => cards.forEach((c) => c.classList.toggle("is-open", c === card));
     cards.forEach((c) => ["mouseenter", "focusin", "click"].forEach((ev) => c.addEventListener(ev, () => open(c))));
+    return { cards, open };
   };
   accordion($("[data-explore]"), ".ex-card");
-  accordion($("[data-fan]"), ".fan-card");
+  const fan = accordion($("[data-fan]"), ".fan-card");
+
+  /* Off-radar cards open one by one on their own while the section is on
+     screen. Pauses while the visitor hovers or focuses a card, picks up from
+     whichever card they left open, and stays still for reduced motion. */
+  if (fan && !reduced) {
+    const list = $("[data-fan]");
+    const STEP = 3500;
+    let timer = 0, inView = false, hovering = false;
+    const current = () => Math.max(0, fan.cards.findIndex((c) => c.classList.contains("is-open")));
+    const show = (card) => {
+      fan.open(card);
+      // On narrow screens the row scrolls sideways: bring the open card into view.
+      if (list.scrollWidth > list.clientWidth + 1) {
+        list.scrollTo({ left: card.offsetLeft - list.offsetLeft - 20, behavior: "smooth" });
+      }
+    };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const play = () => {
+      stop();
+      if (!inView || hovering || document.hidden) return;
+      timer = setInterval(() => show(fan.cards[(current() + 1) % fan.cards.length]), STEP);
+    };
+    list.addEventListener("mouseenter", () => { hovering = true; stop(); });
+    list.addEventListener("mouseleave", () => { hovering = false; play(); });
+    list.addEventListener("focusin", () => { hovering = true; stop(); });
+    list.addEventListener("focusout", () => { hovering = false; play(); });
+    list.addEventListener("touchstart", () => { stop(); setTimeout(play, STEP * 2); }, { passive: true });
+    document.addEventListener("visibilitychange", play);
+    new IntersectionObserver(([e]) => {
+      const wasInView = inView;
+      inView = e.isIntersecting;
+      if (inView && !wasInView) show(fan.cards[0]);   // start from "Portfolio holdings"
+      play();
+    }, { threshold: 0.4 }).observe(list);
+  }
 
   /* Methodology tabs: sliding pill + photo stack that keeps shuffling. */
   const seg = $("[data-biz-tabs]");
